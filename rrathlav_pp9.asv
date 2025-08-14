@@ -1,0 +1,25 @@
+function val = rrathlav_pp9(f, x)
+% RRATHLAV_PP9 Determines the total number of paths of given lengths between two points in graph
+%
+% Inputs:
+%   A - Input Adjacency matrix
+%   i - Departure point
+%   j - Arrival point
+%   len - Maximum Path length
+%
+% Outputs:
+%   num - number of paths of length len or less
+
+    if isrow(x) % Check if x is a row or column vector
+        x = x';
+    end
+    
+    val = 0; % Intialising the variable for integration
+    i=1; % Intialising the iteration step
+    
+    while i< length(x)
+        xi = (x(i) + x(i+1))/2; % Compute midpoint of each interval
+        val = val + (x(i+1) - x(i)) * f(xi);  %  Using midpoint rule
+        i = i+1; % Iterate over intervals
+    end
+end % rrathlav_pp9
